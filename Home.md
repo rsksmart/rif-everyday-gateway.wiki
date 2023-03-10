@@ -119,7 +119,7 @@ A MetaTransaction is a data structure that encapsulates a transaction request an
 Please refer to the Borrow Service implementation of Tropykus as an example of how to implement these functions on your lending service. Once your lending service has been implemented, it will be listed on the RIF DeFi Gateway for Everyday DeFi Users to access.
 
 Service Provider must implement [Borrow Service](https://github.com/rsksmart/rif-everyday-gateway/blob/main/contracts/services/BorrowService.sol) in order to be listed on RIF DeFi Gateway, this are it main functions. ex: [Tropykus borrow service implementation](https://github.com/rsksmart/rif-everyday-gateway/blob/main/contracts/tropykus/TropykusBorrowingService.sol)
-```solidity=1
+```solidity
 function borrow(
     IForwarder.MetaTransaction calldata mtx,
     uint256 amount,
