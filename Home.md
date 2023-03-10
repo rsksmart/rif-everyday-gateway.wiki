@@ -147,7 +147,7 @@ function calculateRequiredCollateral(
 function getBalance(address currency) external view returns (uint256);
 ```
 
-```solidity=
+```solidity
 struct MetaTransaction {
     ForwardRequest req;
     bytes sig;
@@ -168,7 +168,7 @@ The [Lending Service](https://github.com/rsksmart/rif-everyday-gateway/blob/main
 - **`withdraw`**: Allows users to withdraw their lent assets from a listing identified by its listing ID. This function requires a MetaTransaction object that includes the necessary parameters for the transaction to be executed. Additionally, the function requires the listing ID.
 - **`getBalance`**: Allows users to check the balance of a specified digital asset in the Lending Service.
 
-```solidity=1
+```solidity
 function lend(
     IForwarder.MetaTransaction calldata mtx,
     uint256 amount,
