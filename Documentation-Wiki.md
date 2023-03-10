@@ -19,7 +19,7 @@ The role of the wallet provider is to list all the services from the RIF DeFi Ga
 
 ### Operations
 
- ## Retrieve Services
+#### Retrieve Services
 
 ```mermaid
 sequenceDiagram
@@ -34,7 +34,7 @@ sequenceDiagram
 ```
 
 
-- Lending Services
+#### Lending Services
 
 ```mermaid
 sequenceDiagram
