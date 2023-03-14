@@ -1,5 +1,231 @@
 # DeFi Gateway Documentation
 
+```mermaid
+classDiagram
+    IGatewayAccessControl <|-- GatewayAccessControl
+    IOwnable <|-- InitializableOwnable
+    OpenZeppelin_ERC1967Proxy <|-- FeeManager
+    OpenZeppelin_UUPSUpgradeable <|-- FeeManagerLogicV1
+    InitializableOwnable <|-- FeeManagerLogicV1
+    IFeeManager <|-- FeeManagerLogicV1
+    FeeManagerStorageV1 <|-- FeeManagerLogicV1
+    IOwnable <|-- IRIFGateway
+    OpenZeppelin_ERC1967Proxy <|-- RIFGateway
+    IRIFGateway <|-- RIFGatewayLogicV1
+    OpenZeppelin_UUPSUpgradeable <|-- RIFGatewayLogicV1
+    InitializableOwnable <|-- RIFGatewayLogicV1
+    SubscriptionReporter <|-- RIFGatewayLogicV1
+    RIFGatewayStorageV1 <|-- RIFGatewayLogicV1
+    ISubscriptionReporter <|-- SubscriptionReporter
+    OpenZeppelin_IERC165 <|-- IService
+    IService <|-- Service
+    OppenZeppelin_Ownable <|-- Service
+    Service <|-- LendingService
+    ILendingService <|-- LendingService
+    Service <|-- BorrowService
+    IBorrowService <|-- BorrowService
+    OppenZeppelin_Ownable <|-- ServiceTypeManager
+    OppenZeppelin_ERC165Storage <|-- ServiceTypeManager
+    IForwarder <|-- SmartWallet
+    OppenZeppelin_ReentrancyGuard <|-- SmartWallet
+    ISmartWalletFactory <|-- SmartWalletFactory
+    
+    class IOwnable{
+      +transferOwnership(address newOwner)
+      +owner() address
+    }
+    class IGatewayAccessControl{
+      +changeOwner(address newOwner)
+      +isOwner(address owner) bool
+      +addLowLevelOperator(address lowOperator)
+      +removeLowLevelOperator(address lowOperator)
+      +isLowLevelOperator(address lowOperator) bool
+      +addHighLevelOperator(address highOperator)
+      +removeHighLevelOperator(address highOperator)
+      +isHighLevelOperator(address highOperator) bool
+      +addFinancialOwner(address financialOwner)
+      +removeFinancialOwner(address financialOwner)
+      +isFinancialOwner(address financialOwner) bool
+      +addFinancialOperator(address financialOperator)
+      +removeFinancialOperator(address financialOperator)
+      +isFinancialOperator(address financialOperator)
+    }
+    class InitializableOwnable{
+      -bool _initialized
+      -address _owner
+      -uint256[10] __gap
+      +initialize()
+      +owner() address
+      -_checkOwner()
+      +transferOwnership
+    }
+    class IFeeManager{
+      +getBalance(address beneficiary) uint256
+      +getDebtBalance(address debtor) uint256
+      +getDebtBalanceFor(address debtor, address beneficiary) uint256
+      +withdraw(uint256 amount, address 
+      +chargeFee(address debtor, address beneficiary)
+      +pay()
+      +payInBehalfOf(address debtor)beneficiary)+transferOwnership(address newOwner)
+      +getGatewayFeesOwner() address
+      +setRIFGateway(IRIFGateway rifGateway)
+      +getRIFGateway()
+    }
+    class FeemanagerLogicV1{
+      -_authorizeUpgrade(address newImplementation)
+      +initialize()
+      -_pay(address debtor)
+      -_payBeneficiaries(address debtor, uint256 funds) uint256
+      -_payOwner(address debtor, uint256 funds) uint256
+    }
+    class FeeManagerStorageV1 {
+      -uint256 _fixedOwnerFee
+      -uint256 _fixedBeneficiaryFee
+      -address feesOwner
+      -IRIFGateway _rifGateway
+      -mapping(address => address[]) _creditors
+      -mapping(bytes32 => uint256) _amounts
+      mapping(address => uint256) _funds
+    }
+    class IRIFGateway {
+      +addService(Service service)
+      +getServicesAndProviders() (Service[], Provider[])
+      +requestValidation(address provider)
+      +validateProvider(address provider)
+      +removeService(Service service)
+      +getAccessControl() IGatewayAccessControl
+    }
+    class Subscription {
+      +address service
+      +uint256 listingId
+    }
+    class ISubscriptionReporter {
+      +subscribe(address subscriber, address service, uint256 listingId, address wallet)
+      +getSubscriptions(address subscriber) Subscription[]
+      +feeManager() IFeeManager
+    }
+    class RIFGatewayLogicV1 {
+      -_authorizeUpgrade(address newImplementation)
+      +initialize(address serviceTypeManagerAddr, address gatewayAccessControlAddr, address feeManagerAddr)
+      -_addProviderIfNotExists(address provider)
+      -_checkIfProviderIsAlreadyValidated(address provider)
+    }
+    class RIFGatewayStorageV1 {
+      -Provider[] _providers
+      -mapping(address => uint256) _providerIndexes
+      -ServiceTypeManager _serviceTypeManager
+      -IGatewayAccessControl _accessControl
+      -Service[] _allServices
+      -mapping(address => bool) _uniqueServices
+      -bytes4 _INTERFACE_ID_ERC165 = 0x01ffc9a7
+    }
+    class SubscriptionReporter{
+      +mapping(address => Subscription[]) subscriptions
+      +IFeeManager feeManager
+      -uint256[10] __gap
+      +initialize(address feeManagerAddr)
+    }
+    class IService {
+      +addListing(ServiceListing listing) uint256
+      +disableListing(uint256 listingId)
+      +getListing(uint256 listingId) ServiceListing
+      +getListingsCount() uint256
+      +updateListing(ServiceListing listing)
+      +getBalance(address currency) uint256
+      +currentLiquidity(uint256 listingId) uint256
+      +addLiquidity(uint256 amount, uint256 listingId)
+      +removeLiquidity(uint256 amount, uint256 listingId)
+      +serviceProviderName() string
+      +serviceType() bytes4
+    }
+    class Service {
+      +bytes4 serviceType
+      +string serviceProviderName
+      +mapping(uint256 => ServiceListing) listings
+      -uint256 _listingCounter
+      -address _rifGateway
+      -_onlyValidListingArgs(uint256 listingId, uint256 amount)
+      -_addLiquidityInternal(uint256 amount, uint256 listingId)
+      -_removeLiquidityInternal(uint256 amount, uint256 listingId)
+    }
+    class ServiceListing {
+      +uint256 id
+      +uint256 minAmount
+      +uint256 maxAmount
+      +uint256 minDuration
+      +uint256 maxDuration
+      +uint256 interestRate
+      +address collateralCurrency
+      +address currency
+      +PayBackOption payBackOption
+      +bool enabled
+      +string name
+      +address owner
+    }
+    class Provider {
+      +address provider
+      +bool validated
+    }
+    class ILendingService {
+      +lend(IForwarder.MetaTransaction mtx, uint256 amount, uint256 listingId, address wallet)
+      +withdraw(IForwarder.MetaTransaction mtx, uint256 listingId)
+    }
+    class IBorrowService{
+      +borrow(IForwarder.MetaTransaction mtx, uint256 amount, uint256 duration, uint256 listingId, address wallet)
+      +pay(IForwarder.MetaTransaction mtx, uint256 amount, uint256 listingId)
+      +withdraw(IForwarder.MetaTransaction mtx, uint256 listingId)
+      +calculateRequiredCollateral(uint256 listingId, uint256 amountToBorrow) uint256
+      +getCollateralBalance(uint256 listingId) uint256
+    }
+    class ServiceTypeManager {
+      +addServiceType(bytes4 newServiceInterfaceId)
+    }
+    class ForwardRequest {
+      +address from
+      +uint256 nonce
+      +address executor
+    }
+    class MetaTransaction {
+      +ForwardRequest req
+      +bytes sig
+    }
+    class IForwarder {
+      +nonce() uint256
+      +verify(ForwardRequest forwardRequest, bytes signature)
+      +execute(IForwarder.MetaTransaction mtx, bytes data, address to, address currency) (bool, bytes)
+    }
+    class ISmartWalletFactory {
+      +createUserSmartWallet(address owner)
+      +getSmartWalletAddress(address owner) address
+      +getSmartWallet(address owner) SmartWallet
+    }
+    class RSKAddrValidator {
+      +checkPKNotZero(address addr) bool
+      +safeEquals(address addr1, address addr2) bool
+    }
+    class SmartWallet {
+      +uint256 nonce
+      +bytes32 DATA_VERSION_HASH
+      +bytes32 domainSeparator
+      -uint256 _currentBlockForNonce
+      -_buildDomainSeparator()
+      +getDomainSeparator() bytes32
+      -_encodedDomainSeparator() bytes32
+      -_setOwner(address owner)
+      -_getOwner() bytes32
+      -_forwardTokensIfAny(address to, address currency) bool
+      -_getChainID() uint256
+      -_verifyNonce(ForwardRequest req)
+      -_verifySig(ForwardRequest req, bytes sig)
+      -_getEncoded(ForwardRequest req)
+      +receive()
+    }
+    class SmartWalletFactory {
+      -_getBytecode(address owner) bytes
+      -_deploy(address owner, bytes32 salt) address
+    }
+```
+
 ## Glossary: 
 - **Wallet Provider:** An application that enables users to interact with web3 applications, i.g. create transactions in the RSK blockchain for transfering RBTC, execute smart contracts functions, send tokens, etc.
 - **Service Provider:** Protocols compatible with the RSK Blockchain that allow users to consume DeFi services. i.g. Lending and borrowing protocols.
