@@ -95,10 +95,6 @@ classDiagram
       +removeService(Service service)
       +getAccessControl() IGatewayAccessControl
     }
-    class Subscription {
-      +address service
-      +uint256 listingId
-    }
     class ISubscriptionReporter {
       +subscribe(address subscriber, address service, uint256 listingId, address wallet)
       +getSubscriptions(address subscriber) Subscription[]
@@ -148,24 +144,6 @@ classDiagram
       -_addLiquidityInternal(uint256 amount, uint256 listingId)
       -_removeLiquidityInternal(uint256 amount, uint256 listingId)
     }
-    class ServiceListing {
-      +uint256 id
-      +uint256 minAmount
-      +uint256 maxAmount
-      +uint256 minDuration
-      +uint256 maxDuration
-      +uint256 interestRate
-      +address collateralCurrency
-      +address currency
-      +PayBackOption payBackOption
-      +bool enabled
-      +string name
-      +address owner
-    }
-    class Provider {
-      +address provider
-      +bool validated
-    }
     class ILendingService {
       +lend(IForwarder.MetaTransaction mtx, uint256 amount, uint256 listingId, address wallet)
       +withdraw(IForwarder.MetaTransaction mtx, uint256 listingId)
@@ -179,15 +157,6 @@ classDiagram
     }
     class ServiceTypeManager {
       +addServiceType(bytes4 newServiceInterfaceId)
-    }
-    class ForwardRequest {
-      +address from
-      +uint256 nonce
-      +address executor
-    }
-    class MetaTransaction {
-      +ForwardRequest req
-      +bytes sig
     }
     class IForwarder {
       +nonce() uint256
