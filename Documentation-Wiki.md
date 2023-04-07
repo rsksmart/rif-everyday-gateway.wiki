@@ -363,6 +363,11 @@ Steps to retrieve previous consumptions:
 ## Service Provider Integration
 The Service Provider is able to add their services into de DeFi RIF Gateway, in order to do this you need to deploy a contract that implements services defined on RIF DeFi Gateway, such as [`LendingService`](https://github.com/rsksmart/rif-everyday-gateway/blob/main/contracts/services/LendingService.sol) or [`BorrowService`](https://github.com/rsksmart/rif-everyday-gateway/blob/main/contracts/services/BorrowService.sol). To see an example implementation of Tropykus Protocol refer to [here](https://github.com/rsksmart/rif-everyday-gateway/tree/main/contracts/tropykus).
 
+### RSK Testnet
+- RIFGatewayContract: 0x453AD4496b99aa5FA8f79d8a53A5Ae2497f71C4A
+- smartWalletFactory: 0x5659Dd935F0C8B3684583bD22Aa20a26Aa4932Cf
+- ServiceTypeManager: 0x117be41C5a97d38cF2d6AafC116Da6B2594D6072
+
 ### Lending Service:
 The [Lending Service](https://github.com/rsksmart/rif-everyday-gateway/blob/main/contracts/services/LendingService.sol) is a smart contract that must be implemented by service providers in order to be listed on RIF DeFi Gateway. This service allows Everyday DeFi Users to lend their digital assets and earn interest from Service Providers through the RIF DeFi Gateway.
 
